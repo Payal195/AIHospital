@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito Sans', system-ui, sans-serif; background: #F4F6F9; color: #17304b; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, .font-display { font-family: 'Montserrat', system-ui, sans-serif; letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid #0878C9; outline-offset: 2px; }
+
+@layer components {
+  .card { @apply bg-white rounded-2xl shadow-card border border-slate-200/60; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-600 active:scale-[.98]; }
+  .btn-navy { @apply btn bg-navy text-white hover:bg-navy-800 active:scale-[.98]; }
+  .btn-ghost { @apply btn bg-white text-navy border border-slate-200 hover:bg-brand-50 hover:border-brand/40; }
+  .btn-danger { @apply btn bg-white text-red-600 border border-red-200 hover:bg-red-50; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition; }
+  .input-err { @apply border-red-400 focus:border-red-500 focus:ring-red-200; }
+  .label { @apply block text-xs font-semibold text-navy mb-1.5; }
+  .th { @apply text-left text-xs font-semibold text-slate-500 px-4 py-3 bg-slate-50/70 whitespace-nowrap; }
+  .td { @apply px-4 py-3 text-sm border-t border-slate-100; }
+}
+
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(8,120,201,.45); } 100% { box-shadow: 0 0 0 12px rgba(8,120,201,0); } }
+.pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
+@keyframes slide-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.slide-in { animation: slide-in .25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .pulse-ring, .slide-in { animation: none; } html { scroll-behavior: auto; } }
+@media print { .no-print { display: none !important; } body { background: #fff; } .card { box-shadow: none; } }
